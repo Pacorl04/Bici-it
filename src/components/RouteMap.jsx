@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { MapContainer, TileLayer, Polyline, Marker, Tooltip, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import { getStagePath } from '../data/routesData'
@@ -19,6 +19,47 @@ function townIcon(town, color, active) {
       town.role === 'start-end' ? 10 : 13
     }px Inter,sans-serif;color:${town.role === 'stage' ? color : '#fff'}">${label}</div>`,
   })
+}
+
+// Proveedores de mapa base sin clave de API. Si el primero falla (varios tiles con error
+// y ninguno cargado), se pasa automáticamente al siguiente.
+const TILE_PROVIDERS = [
+  {
+    id: 'osm',
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    maxZoom: 19,
+  },
+  {
+    id: 'esri',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap',
+    maxZoom: 19,
+  },
+]
+
+function BaseLayer() {
+  const [idx, setIdx] = useState(0)
+  const stats = useRef({ ok: 0, err: 0 })
+  const provider = TILE_PROVIDERS[idx]
+  return (
+    <TileLayer
+      key={provider.id}
+      url={provider.url}
+      attribution={provider.attribution}
+      maxZoom={provider.maxZoom}
+      eventHandlers={{
+        tileload: () => { stats.current.ok += 1 },
+        tileerror: () => {
+          stats.current.err += 1
+          if (stats.current.ok === 0 && stats.current.err >= 4 && idx < TILE_PROVIDERS.length - 1) {
+            stats.current = { ok: 0, err: 0 }
+            setIdx(idx + 1)
+          }
+        },
+      }}
+    />
+  )
 }
 
 function FitBounds({ route }) {
@@ -59,12 +100,7 @@ export default function RouteMap({ route, selection, onSelect }) {
       className="h-full w-full"
       attributionControl
     >
-      <TileLayer
-        url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-        subdomains="abcd"
-        maxZoom={19}
-      />
+      <BaseLayer />
       <FitBounds route={route} />
       <FocusSelection route={route} selection={selection} />
 

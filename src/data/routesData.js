@@ -67,6 +67,11 @@ export const routes = [
       start: 'Tren a Lucca: desde Pisa Centrale (~30 min) o Firenze SMN (~1 h 20 min). Recoger las bicis en Lucca la tarde del día 0.',
       end: 'Tren regional Buonconvento → Siena (~30 min) y de ahí a Florencia (~1 h 30 min). Devolución de bicis en Buonconvento o Siena (acordarlo con la empresa).',
     },
+    rentals: [
+      { name: 'CCT Bike Rental · Vía Francígena', where: 'Entrega en tu hotel de salida', url: 'https://cctbikerental.com/rentals/via-francigena-bike-hire', oneWay: true, note: 'Llevan las bicis al hotel de Lucca y las recogen en cualquier hotel de la ruta: ideal para terminar en Buonconvento. Mínimo 5 días de alquiler y reservar con al menos 5 días de antelación. Gravel/allroad; preguntad por e-bikes.' },
+      { name: 'Tourist Center Lucca', where: 'Piazzale Ricasoli 203 (frente a la estación)', url: 'https://www.lokki.rent/en/rental-point/tourist-center-lucca-bike-rental', oneWay: false, note: 'Bicis de paseo, trekking y e-bikes. Normalmente se devuelven en Lucca: preguntad si recogen en Buonconvento o Siena con suplemento.' },
+      { name: 'Turismo de Lucca · todas las tiendas de alquiler', where: 'Listado oficial con teléfonos', url: 'https://turismo.lucca.it/en/bicycle-rentals', oneWay: false, note: 'Útil para pedir presupuesto a varias tiendas a la vez para 7 bicis.' },
+    ],
     towns: [
       {
         id: 'lucca',
@@ -81,7 +86,7 @@ export const routes = [
           { name: 'Torre Guinigi', desc: 'La torre con encinas en la azotea; vistas a los tejados y los Alpes Apuanos.' },
         ],
         hostels: [
-          { name: 'Ostello San Frediano', type: 'Hostel', price: '≈ 28–38 €', note: 'Dentro de las murallas, habitaciones de 6–8 camas y patio para guardar bicis.' },
+          { name: 'Lucca Hostel & Rooms San Frediano', bookQuery: 'Lucca Hostel & Rooms San Frediano', type: 'Hostel', price: '≈ 28–38 €', note: 'Antiguo albergue juvenil San Frediano (Via della Cavallerizza 12), dentro de las murallas. Confirmad que está abierto y que hay sitio para las bicis.' },
           { name: 'Apartamento entero en el centro histórico', type: 'Apartamento 7–8 plazas', price: '≈ 35–45 €', note: 'Buena opción para cocinar la cena de bienvenida; pedir planta baja o garaje para las bicis.' },
         ],
         logistics: 'Varias tiendas de alquiler junto a Piazza Santa Maria. Reservad 7 bicis + alforjas con 3–4 semanas de antelación y pedid recogida final en Buonconvento.',
@@ -135,7 +140,7 @@ export const routes = [
           { name: 'Museo de armaduras', desc: 'Pequeño museo donde se pueden probar cascos y cotas de malla. Muy de grupo.' },
         ],
         hostels: [
-          { name: 'Ostello Contessa Ava dei Lambardi (Abbadia a Isola)', type: 'Albergue de peregrinos', price: '≈ 15–20 € (donativo)', note: 'En la abadía, literas, cocina compartida. Plazas limitadas: llamad con antelación.' },
+          { name: 'Ostello Contessa Ava dei Lambardi (Abbadia a Isola)', url: 'https://monteriggioniturismo.it/en/hospitality/contessa-ava-dei-lambardi-hostel', urlLabel: 'Web de turismo de Monteriggioni', type: 'Albergue de peregrinos', price: '≈ 15–20 € (donativo)', note: 'En la abadía, literas, cocina compartida. Plazas limitadas: llamad con antelación.' },
           { name: 'Accoglienza Parrocchia di Monteriggioni', type: 'Albergue de peregrinos', price: '≈ 15–25 €', note: 'Dentro del recinto amurallado, con credencial.' },
         ],
         logistics: 'Dentro del castillo solo hay un par de restaurantes y no hay supermercado: comprad provisiones en Colle Val d\'Elsa.',
@@ -153,8 +158,8 @@ export const routes = [
           { name: 'Santa Maria della Scala', desc: 'Antiguo hospital de peregrinos convertido en museo: cierre perfecto para la Francígena.' },
         ],
         hostels: [
-          { name: 'Siena Hostel Guidoriccio', type: 'Hostel', price: '≈ 25–35 €', note: 'Fuera del centro (bus 10 min), aparcamiento seguro para bicis.' },
-          { name: 'Alma Domus', type: 'Casa religiosa', price: '≈ 40–50 €', note: 'Junto a San Domenico, con vistas al Duomo. Habitaciones triples.' },
+          { name: 'Siena Hostel Guidoriccio', url: 'https://es.hoteles.com/ho442795/siena-hostel-guidoriccio-siena-italia/', urlLabel: 'Ver y reservar en Hoteles.com', type: 'Hostel', price: '≈ 25–35 €', note: 'Fuera del centro (bus 10 min), aparcamiento seguro para bicis.' },
+          { name: 'Alma Domus', url: 'https://www.booking.com/hotel/it/alma-domus.es.html', urlLabel: 'Ver y reservar en Booking', type: 'Casa religiosa', price: '≈ 40–50 €', note: 'Junto a San Domenico, con vistas al Duomo. Habitaciones triples.' },
           { name: 'Apartamento en Contrada', type: 'Apartamento 7–8 plazas', price: '≈ 35–45 €', note: 'Buscad uno con bajo o patio: en Siena no se puede circular por muchas calles del centro.' },
         ],
         logistics: 'Llegada muy temprano (~10:30): hay tiempo para todo. Centro ZTL y con cuestas fuertes: dejad las bicis en el alojamiento y moveos a pie.',
@@ -265,6 +270,11 @@ export const routes = [
       start: 'Vuelo/tren a Florencia. Recoger las 7 bicis la tarde del día 0 en una tienda del centro (zona Santa Croce/San Niccolò).',
       end: 'Fin en Florencia: devolución de bicis en el mismo punto. Ninguna conexión adicional necesaria.',
     },
+    rentals: [
+      { name: 'Florence by Bike', where: 'Florencia (cerca de la estación SMN)', url: 'https://www.lokki.rent/it/punto-noleggio/florencebybike', oneWay: false, note: 'Tienda con 30 años de experiencia: e-bikes de trekking y gravel, y rutas de varios días por el Chianti. Al ser circular, recogéis y devolvéis en el mismo sitio.' },
+      { name: 'E-Bike Travel', where: 'Florencia y Siena', url: 'https://ebiketravel.it/en/', oneWay: false, note: 'Alquiler y tours de e-bike; preguntad por alquiler de 5 días con alforjas para 7 personas.' },
+      { name: 'Freedome · e-bike en Florencia', where: 'Florencia', url: 'https://freedome.it/en/activity/ebike-rental-florence/', oneWay: false, note: 'Plataforma de reservas online de e-bikes con track en el móvil. Plan B si las tiendas no tienen 7 bicis libres.' },
+    ],
     towns: [
       {
         id: 'florencia',
@@ -280,9 +290,9 @@ export const routes = [
           { name: 'Oltrarno y Santo Spirito', desc: 'Talleres artesanos y la plaza con más ambiente local para el spritz.' },
         ],
         hostels: [
-          { name: 'Plus Florence', type: 'Hostel', price: '≈ 30–45 €', note: 'Habitaciones de 6–8 camas, piscina cubierta y garaje.' },
-          { name: 'Ostello Bello Firenze', type: 'Hostel', price: '≈ 35–50 €', note: 'Junto a la estación SMN, ambiente social, desayuno incluido.' },
-          { name: 'Hostel Archi Rossi', type: 'Hostel', price: '≈ 30–45 €', note: 'Jardín interior, habitaciones privadas para grupos.' },
+          { name: 'Plus Florence', url: 'https://www.hostelworld.com/hosteldetails.php/PLUS-Florence/Florence/22996', urlLabel: 'Ver y reservar en Hostelworld', type: 'Hostel', price: '≈ 30–45 €', note: 'Habitaciones de 6–8 camas, piscina cubierta y garaje.' },
+          { name: 'Ostello Bello Firenze', bookQuery: 'Ostello Bello Firenze', type: 'Hostel', price: '≈ 35–50 €', note: 'Junto a la estación SMN, ambiente social, desayuno incluido.' },
+          { name: 'Hostel Archi Rossi', url: 'https://www.booking.com/hotel/it/ostello-archi-rossi.es.html', urlLabel: 'Ver y reservar en Booking', type: 'Hostel', price: '≈ 30–45 €', note: 'Jardín interior, habitaciones privadas para grupos.' },
         ],
         logistics: 'Centro histórico en ZTL; las bicis sí pueden circular. Reservad Uffizi/Accademia con antelación si queréis visitarlos el día 0 o 5.',
       },
@@ -299,7 +309,7 @@ export const routes = [
           { name: 'Cata en enoteca', desc: 'Enotecas con dispensadores de vino por copa: 20–30 vinos de la DOCG para comparar.' },
         ],
         hostels: [
-          { name: 'Albergo del Chianti', type: 'Hotel sencillo', price: '≈ 45–55 €', note: 'En la misma plaza, habitaciones triples.' },
+          { name: 'Albergo del Chianti', bookQuery: 'Albergo del Chianti Greve', type: 'Hotel sencillo', price: '≈ 45–55 €', note: 'En la misma plaza, habitaciones triples.' },
           { name: 'Agriturismo con casale entero', type: 'Agriturismo', price: '≈ 35–50 €', note: 'Varios en las colinas a 2–4 km; buscad uno para 8 con cocina.' },
         ],
         logistics: 'Supermercado y tiendas de bici en el pueblo. Reservad cata en bodega (muchas cierran el domingo).',
@@ -446,6 +456,12 @@ export const routes = [
       start: 'Tren o bus a Siena (desde Florencia ~1 h 20 min). Recogida de bicis en Siena la tarde del día 0.',
       end: 'Tren Buonconvento → Siena (~30 min). Muchas empresas de alquiler de Siena recogen las bicis en Buonconvento con suplemento.',
     },
+    rentals: [
+      { name: 'E-Bike Siena', where: 'Siena', url: 'https://www.lokki.rent/en/rental-point/ebikesiena', oneWay: true, note: 'Especialistas en e-bikes y strade bianche; ofrecen entrega. Preguntad por recogida en Buonconvento al final.' },
+      { name: 'CCT Bike Rental · Siena', where: 'Entrega en tu hotel de Siena', url: 'https://cctbikerental.com/rentals/siena-roma-via-francigena-bike-rentals', oneWay: true, note: 'Entregan en el hotel y recogen en otro hotel del recorrido. Mínimo 5 días; reservar con al menos 5 días de antelación.' },
+      { name: 'E-Bike Travel Siena', where: 'Via Mentana 38, Siena', url: 'https://ebiketravel.it/en/', oneWay: false, note: 'Alquiler y tours de e-bike por las strade bianche.' },
+      { name: 'Freedome · e-bike en la Val d\'Orcia', where: 'Pienza, Montalcino y alrededores', url: 'https://freedome.it/noleggio-e-bike/val-orcia/', oneWay: false, note: 'Alquiler por días en la zona: plan B si una bici se estropea durante el viaje.' },
+    ],
     towns: [
       {
         id: 'siena3',
@@ -460,8 +476,8 @@ export const routes = [
           { name: 'Fortezza Medicea', desc: 'Paseo por los bastiones y Enoteca Italiana para la primera copa.' },
         ],
         hostels: [
-          { name: 'Siena Hostel Guidoriccio', type: 'Hostel', price: '≈ 25–35 €', note: 'Garaje para bicis, habitaciones de grupo.' },
-          { name: 'Alma Domus', type: 'Casa religiosa', price: '≈ 40–50 €', note: 'Céntrica, habitaciones triples, desayuno.' },
+          { name: 'Siena Hostel Guidoriccio', url: 'https://es.hoteles.com/ho442795/siena-hostel-guidoriccio-siena-italia/', urlLabel: 'Ver y reservar en Hoteles.com', type: 'Hostel', price: '≈ 25–35 €', note: 'Garaje para bicis, habitaciones de grupo.' },
+          { name: 'Alma Domus', url: 'https://www.booking.com/hotel/it/alma-domus.es.html', urlLabel: 'Ver y reservar en Booking', type: 'Casa religiosa', price: '≈ 40–50 €', note: 'Céntrica, habitaciones triples, desayuno.' },
         ],
         logistics: 'Recoged las bicis el día 0 por la tarde y probad ajustes de sillín y alforjas en la Fortezza (zona llana y sin coches).',
       },
@@ -643,6 +659,11 @@ export const routes = [
       start: 'Llegada al aeropuerto de Pisa (a 2 km del centro en PisaMover). Recogida de bicis en Pisa la tarde del día 0.',
       end: 'Estación Campiglia Marittima (en Venturina, 4 km bajando) → Pisa Centrale directo (~1 h 15 min). Devolución de bicis acordada en la estación.',
     },
+    rentals: [
+      { name: 'Freedome · e-bike en Pisa', where: 'Pisa', url: 'https://freedome.it/en/activity/daily-ebike-rental-pisa', oneWay: false, note: 'Alquiler diario de e-bikes; preguntad por 5 días y devolución en Campiglia o en Pisa (volvéis en tren con las bicis).' },
+      { name: 'CCT Bike Rental', where: 'Entrega en hoteles de Toscana', url: 'https://cctbikerental.com/', oneWay: true, note: 'Alquiler con entrega y recogida en hotel; pedid presupuesto para Pisa → Campiglia Marittima.' },
+      { name: 'Tourist Center Lucca', where: 'Lucca (a 30 min de Pisa en tren)', url: 'https://www.lokki.rent/en/rental-point/tourist-center-lucca-bike-rental', oneWay: false, note: 'Alternativa con trekking y e-bikes si en Pisa no hay 7 bicis disponibles.' },
+    ],
     towns: [
       {
         id: 'pisa',
@@ -657,7 +678,7 @@ export const routes = [
           { name: 'Borgo Stretto y mercado delle Vettovaglie', desc: 'Soportales y aperitivo con ambiente estudiantil.' },
         ],
         hostels: [
-          { name: 'Hostel Pisa Tower', type: 'Hostel', price: '≈ 28–40 €', note: 'A 2 min de la torre, habitaciones de 6–8 camas.' },
+          { name: 'Hostel Pisa Tower', url: 'https://www.booking.com/hotel/it/hostel-pisa-tower.es.html', urlLabel: 'Ver y reservar en Booking', type: 'Hostel', price: '≈ 28–40 €', note: 'A 2 min de la torre, habitaciones de 6–8 camas.' },
           { name: 'Apartamento en el centro', type: 'Apartamento 7–8 plazas', price: '≈ 35–45 €', note: 'Muy buena oferta junto al Arno.' },
         ],
         logistics: 'Varias empresas de alquiler en Pisa entregan en el hotel. Ciclovía Pisa–Marina sale del barrio de Porta a Mare.',
@@ -857,8 +878,21 @@ export const dayLabel = (town) => {
   return `Día ${town.day} · Noche ${town.day}`
 }
 
-export const lodgingSearchUrl = (hostel, town) =>
-  `https://www.google.com/search?q=${encodeURIComponent(`${hostel.name} ${town.name} Toscana`)}`
+const bookingSearch = (query) =>
+  `https://www.booking.com/searchresults.es.html?ss=${encodeURIComponent(query)}&group_adults=7&no_rooms=3&group_children=0`
+
+/** Enlace de reserva de cada alojamiento: web/ficha directa si la hay; si no, búsqueda en Booking para 7 personas. */
+export function lodgingLink(hostel, town) {
+  if (hostel.url) return { href: hostel.url, label: hostel.urlLabel ?? 'Ver web' }
+  if (hostel.bookQuery) return { href: bookingSearch(hostel.bookQuery), label: 'Ver y reservar en Booking' }
+  if (/peregrinos|religiosa/i.test(hostel.type)) {
+    return {
+      href: `https://www.google.com/search?q=${encodeURIComponent(`${hostel.name} ${town.name} contatti`)}`,
+      label: 'Buscar teléfono y contacto (se reserva llamando)',
+    }
+  }
+  return { href: bookingSearch(`${town.name}, Toscana`), label: `Buscar en Booking en ${town.name} (7 personas)` }
+}
 
 export const APRIL_TIPS = [
   { title: 'Clima', text: 'Mañanas de 6–10 °C y tardes de 17–21 °C. Lluvia 6–8 días al mes: chubasquero y cubre-zapatillas en la alforja.' },

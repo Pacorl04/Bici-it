@@ -2,8 +2,9 @@ import {
   X, MapPin, CalendarDays, Landmark, BedDouble, Info, Route, Mountain, Clock, Bike, Coffee,
   ExternalLink, ArrowRight, Flag,
 } from 'lucide-react'
+import { RentalList } from './BikeRental'
 import {
-  BIKE_TYPES, getTown, formatMinutes, arrivalTime, dayLabel, lodgingSearchUrl, TRIP,
+  BIKE_TYPES, getTown, formatMinutes, arrivalTime, dayLabel, lodgingLink, TRIP,
 } from '../data/routesData'
 
 function Section({ icon: Icon, title, children }) {
@@ -79,14 +80,19 @@ function TownDetail({ route, town, onSelect }) {
               </div>
               <div className="mt-0.5 text-xs font-medium uppercase tracking-wide text-terra-600">{h.type}</div>
               <p className="mt-1 text-sm text-cypress-700">{h.note}</p>
-              <a
-                href={lodgingSearchUrl(h, town)}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-cypress-600 underline-offset-2 hover:underline"
-              >
-                Buscar y comprobar disponibilidad <ExternalLink size={12} />
-              </a>
+              {(() => {
+                const link = lodgingLink(h, town)
+                return (
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-cypress-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cypress-600"
+                  >
+                    {link.label} <ExternalLink size={12} />
+                  </a>
+                )
+              })()}
             </li>
           ))}
         </ul>
@@ -96,6 +102,12 @@ function TownDetail({ route, town, onSelect }) {
       <Section icon={Info} title="Notas logísticas">
         <p className="rounded-xl bg-ochre-400/15 p-3 text-sm text-cypress-900">{town.logistics}</p>
       </Section>
+
+      {(town.role === 'start' || town.role === 'start-end') && (
+        <Section icon={Bike} title="Dónde alquilar las bicis">
+          <RentalList route={route} />
+        </Section>
+      )}
 
       <div className="mt-5 flex flex-wrap gap-2">
         {arriving && (

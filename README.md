@@ -3,7 +3,8 @@
 App web mobile-first para elegir entre 4 rutas de cicloturismo por la Toscana (abril, nivel bajo/medio, máx. 50 km/día, pedaleo de 07:30 a 12:30, albergues económicos).
 
 - **4 alternativas**: Vía Francígena (172 km) · Chianti circular (165 km) · Crete Senesi y Val d'Orcia (168 km) · Costa de los Etruscos (160 km).
-- **Mapa interactivo** (Leaflet + CARTO/OSM): toca un pueblo (imprescindibles, albergues, logística) o una etapa (km, desnivel, tiempo, firme, bici y parada de media mañana).
+- **Mapa interactivo** (Leaflet + OpenStreetMap): toca un pueblo (imprescindibles, albergues, logística) o una etapa (km, desnivel, tiempo, firme, bici y parada de media mañana).
+- **Dónde alquilar las bicis** en cada ruta y **enlaces de reserva** de cada alojamiento.
 - **Comparativa**, **votación** (contador local) y **compartir por WhatsApp** con enlace directo a cada ruta (`?ruta=francigena|chianti|valdorcia|costa`).
 - Todos los datos en [`src/data/routesData.js`](src/data/routesData.js).
 

@@ -9,6 +9,7 @@ import DayTimeline from './components/DayTimeline'
 import CompareTable from './components/CompareTable'
 import VoteShare from './components/VoteShare'
 import TripInfo from './components/TripInfo'
+import BikeRental from './components/BikeRental'
 
 const initialRouteId = () => {
   const q = new URLSearchParams(window.location.search).get('ruta')
@@ -99,6 +100,7 @@ export default function App() {
             </div>
 
             <DayTimeline route={route} selection={selection} onSelect={setSelection} />
+            <BikeRental route={route} />
           </div>
 
           <aside className="lg:sticky lg:top-24 lg:self-start">
@@ -130,7 +132,7 @@ export default function App() {
         <footer className="px-2 pt-2 text-center text-xs text-cypress-600">
           Distancias y desniveles estimados para planificar; revisad el track definitivo (Komoot/RideWithGPS) antes de salir.
           Alojamientos y precios orientativos: confirmad disponibilidad para 7 personas y sitio para las bicis.
-          <br />Mapa © OpenStreetMap · CARTO.
+          <br />Mapa © colaboradores de OpenStreetMap.
         </footer>
       </main>
     </div>
