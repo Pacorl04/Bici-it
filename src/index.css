@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+
+  --color-terra-50: #fbf1ec;
+  --color-terra-100: #f5ddd1;
+  --color-terra-200: #ebb9a3;
+  --color-terra-500: #c4623d;
+  --color-terra-600: #b5532f;
+  --color-terra-700: #8f3f23;
+
+  --color-cypress-50: #eef3ef;
+  --color-cypress-100: #d6e3d9;
+  --color-cypress-500: #4f7259;
+  --color-cypress-600: #3c5a45;
+  --color-cypress-700: #2f4a3a;
+  --color-cypress-800: #243a2d;
+  --color-cypress-900: #18271e;
+
+  --color-cream-50: #fdf9f2;
+  --color-cream-100: #f7f0e3;
+  --color-cream-200: #efe3cc;
+  --color-cream-300: #e2d1b0;
+
+  --color-ochre-400: #e0b04f;
+  --color-ochre-500: #c9952e;
+}
+
+html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+body { @apply bg-cream-100 text-cypress-900 font-sans antialiased; }
+
+/* Leaflet: integrar con la paleta */
+.leaflet-container { font-family: var(--font-sans); background: #efe7d6; }
+.leaflet-control-attribution { font-size: 10px; background: rgb(253 249 242 / 0.85) !important; }
+.leaflet-tooltip.town-label {
+  background: transparent; border: 0; box-shadow: none; padding: 0;
+  font-weight: 700; font-size: 12px; color: #18271e;
+  text-shadow: 0 0 3px #fdf9f2, 0 0 3px #fdf9f2, 0 0 3px #fdf9f2;
+}
+.leaflet-tooltip.town-label::before { display: none; }
+.town-marker { background: transparent; border: 0; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@keyframes sheet-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.animate-sheet { animation: sheet-in 0.22s ease-out; }
+@media (min-width: 1024px) { .animate-sheet { animation: none; } }
